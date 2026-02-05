@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Smart Proctoring System</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+        url("https://images.unsplash.com/photo-1524995997946-a1c2e315a42f");
+    background-size: cover;
+    background-position: center;
+}
+
+.hidden { display: none; }
+
+.main-title {
+    text-align: center;
+    color: white;
+    padding: 30px 10px 10px;
+}
+
+.card {
+    background: rgba(255,255,255,0.95);
+    padding: 25px;
+    margin: 20px auto;
+    width: 90%;
+    max-width: 1000px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+input, select {
+    width: 95%;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 8px 16px;
+    border: none;
+    background: #4f46e5;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+table, th, td {
+    border: 1px solid #ccc;
+}
+th, td {
+    padding: 10px;
+    text-align: center;
+}
+th {
+    background: #eef2ff;
+}
+
+.log {
+    background: #fee2e2;
+    padding: 8px;
+    margin: 5px 0;
+    border-radius: 10px;
+}
+
+.chart {
+    background: #e5e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+.chart-fill {
+    height: 20px;
+    background: #22c55e;
+    width: 87%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="main-title">
+    <h1>🛡 Smart Proctoring System</h1>
+    <p>Student • Proctor • Admin Academic Platform</p>
+</div>
+
+<!-- LOGIN -->
+<div class="card" id="login">
+    <h2>🔐 Login</h2>
+
+    <label>Role</label>
+    <select id="role">
+        <option value="student">Student</option>
+        <option value="proctor">Proctor</option>
+        <option value="admin">Admin</option>
+    </select>
+
+    <label>Username</label>
+    <input placeholder="Enter username">
+
+    <label>USN</label>
+    <input placeholder="Enter USN">
+
+    <label>Password</label>
+    <input type="password" placeholder="Enter password">
+
+    <button onclick="login()">Login</button>
+</div>
+
+<!-- STUDENT DASHBOARD -->
+<div class="card hidden" id="student">
+    <h2>🎓 Student Dashboard</h2>
+
+    <h3>👤 Profile</h3>
+    <table>
+        <tr><th>Name</th><td>Namratha S</td></tr>
+        <tr><th>USN</th><td>1XX20CS001</td></tr>
+        <tr><th>Branch</th><td>CSE</td></tr>
+        <tr><th>Semester</th><td>6</td></tr>
+    </table>
+
+    <h3>📊 Attendance</h3>
+    <p><b>Overall Attendance:</b> 87%</p>
+    <div class="chart"><div class="chart-fill"></div></div>
+
+    <!-- ADDED FEE DETAILS -->
+    <h3>💰 Fee Details</h3>
+    <table>
+        <tr><th>Total Fee</th><th>Paid</th><th>Due</th></tr>
+        <tr><td>₹80,000</td><td>₹65,000</td><td>₹15,000</td></tr>
+    </table>
+
+    <h3>📚 Subjects & Marks</h3>
+    <table>
+        <tr><th>Subject</th><th>Marks</th><th>Grade</th></tr>
+        <tr><td>Web Technology</td><td>85</td><td>A</td></tr>
+        <tr><td>DBMS</td><td>78</td><td>B+</td></tr>
+        <tr><td>Computer Networks</td><td>82</td><td>A</td></tr>
+        <tr><td>Operating Systems</td><td>74</td><td>B</td></tr>
+        <tr><td>Software Engineering</td><td>88</td><td>A+</td></tr>
+    </table>
+
+    <h3>📜 Certifications</h3>
+    <ul>
+        <li>HTML, CSS & JS – Coursera</li>
+        <li>Database Fundamentals – NPTEL</li>
+        <li>AWS Cloud Basics – AWS Academy</li>
+    </ul>
+
+    <h3>🗣 Faculty Feedback</h3>
+    <div class="log">Good problem-solving skills.</div>
+    <div class="log">Needs improvement in documentation.</div>
+
+    <button onclick="logout()">Logout</button>
+</div>
+
+<!-- PROCTOR DASHBOARD -->
+<div class="card hidden" id="proctor">
+    <h2>🧑‍✈️ Proctor Dashboard</h2>
+
+    <h3>👨‍🎓 Student Overview</h3>
+    <table>
+        <tr>
+            <th>USN</th>
+            <th>Attendance</th>
+            <th>Avg Marks</th>
+            <th>Fee Due</th>
+            <th>Certifications</th>
+            <th>Remarks</th>
+        </tr>
+        <tr>
+            <td>1XX20CS001</td>
+            <td>87%</td>
+            <td>81%</td>
+            <td>₹15,000</td>
+            <td>3</td>
+            <td>Good</td>
+        </tr>
+        <tr>
+            <td>1XX20CS002</td>
+            <td>72%</td>
+            <td>68%</td>
+            <td>₹20,000</td>
+            <td>1</td>
+            <td>Needs Improvement</td>
+        </tr>
+        <tr>
+            <td>1XX20CS003</td>
+            <td>91%</td>
+            <td>86%</td>
+            <td>₹0</td>
+            <td>4</td>
+            <td>Excellent</td>
+        </tr>
+    </table>
+
+    <h3>📝 Proctor Notes</h3>
+    <div class="log">Suggested internships for top performers.</div>
+    <div class="log">Parent meeting recommended for low attendance.</div>
+
+    <button onclick="logout()">Logout</button>
+</div>
+
+<!-- ADMIN DASHBOARD (UNCHANGED) -->
+<div class="card hidden" id="admin">
+    <h2>👨‍🏫 Admin Dashboard</h2>
+
+    <h3>🏫 Academic Overview</h3>
+    <ul>
+        <li>Total Students: <b>120</b></li>
+        <li>Total Faculty: <b>18</b></li>
+        <li>Departments: <b>3</b></li>
+        <li>Average Attendance: <b>84%</b></li>
+    </ul>
+
+    <h3>📊 Department Performance</h3>
+    <table>
+        <tr><th>Department</th><th>Avg Marks</th><th>Top Grade %</th></tr>
+        <tr><td>CSE</td><td>78%</td><td>42%</td></tr>
+        <tr><td>ISE</td><td>74%</td><td>35%</td></tr>
+        <tr><td>ECE</td><td>71%</td><td>30%</td></tr>
+    </table>
+
+    <h3>📜 Certification Count</h3>
+    <table>
+        <tr><th>Platform</th><th>Students Certified</th></tr>
+        <tr><td>NPTEL</td><td>62</td></tr>
+        <tr><td>Coursera</td><td>48</td></tr>
+        <tr><td>AWS Academy</td><td>31</td></tr>
+    </table>
+
+    <h3>🗣 Feedback Summary</h3>
+    <div class="log">Teaching quality rated 4.2 / 5</div>
+    <div class="log">Students want more hands-on projects</div>
+
+    <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+function login() {
+    let role = document.getElementById("role").value;
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById(role).classList.remove("hidden");
+}
+
+function logout() {
+    document.getElementById("student").classList.add("hidden");
+    document.getElementById("proctor").classList.add("hidden");
+    document.getElementById("admin").classList.add("hidden");
+    document.getElementById("login").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
